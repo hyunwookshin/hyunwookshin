@@ -8,7 +8,7 @@ phases:
   build:
     commands:
        - cd src/frontend/bootstrapvue
-       - npm i vue bootstrap-vue bootstrap axios vue-template-compiler
+       - npm i vue bootstrap-vue bootstrap axios vue-template-compiler vue-router@3.6.5
        - npm run build
   post_build:
     commands:
