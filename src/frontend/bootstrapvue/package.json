@@ -13,7 +13,8 @@
     "bootstrap-vue": "^2.2.0",
     "core-js": "^2.6.5",
     "eslint-utils": ">=1.4.1",
-    "vue": "2.6.11"
+    "vue": "2.6.11",
+    "vue-router": "^3.6.5"
   },
   "devDependencies": {
     "@vue/cli-plugin-babel": "^3.9.0",

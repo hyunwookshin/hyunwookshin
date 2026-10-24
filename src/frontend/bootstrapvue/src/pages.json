@@ -1,0 +1,48 @@
+[
+  {
+    "name": "cloud",
+    "path": "/",
+    "nav": "Cloud & AI",
+    "section": "cloud",
+    "eyebrow": "Writing",
+    "heading": "Cloud & AI",
+    "intro": "Hello and welcome to my personal blog. Here I share topics related to my profession, industry trends, and hobbies. As a software engineer specializing in cloud technologies, you'll find articles about the cloud here. I update content periodically, so check back often.",
+    "link": { "label": "Read on Medium", "href": "https://medium.com/@shincontact" },
+    "title": "Hyunwook Shin — Cloud & AI",
+    "description": "Articles by Hyunwook Shin, a Bay Area software engineer, on cloud infrastructure, AI, and developer tooling."
+  },
+  {
+    "name": "serverless",
+    "path": "/serverless/",
+    "nav": "Serverless",
+    "section": "serverless",
+    "eyebrow": "Writing",
+    "heading": "Serverless",
+    "intro": "Serverless applications still need to run on servers in the cloud. Serverless architecture separates infrastructure from application logic, helping us build modular and maintainable software.",
+    "title": "Serverless — Hyunwook Shin",
+    "description": "Notes on serverless architecture, FaaS, and how hyunwookshin.com is built on AWS Lambda, DynamoDB, S3, and CloudFront."
+  },
+  {
+    "name": "readings",
+    "path": "/reading-list/",
+    "nav": "Reading List",
+    "section": "readings",
+    "layout": "books",
+    "eyebrow": "Bookshelf",
+    "heading": "Reading List",
+    "intro": "Recent reading favorites — books on Kubernetes, serverless, Linux internals, and large language models.",
+    "title": "Reading List — Hyunwook Shin",
+    "description": "Hyunwook Shin's recommended books on Kubernetes, serverless, the Linux kernel, and building large language models."
+  },
+  {
+    "name": "about",
+    "path": "/about/",
+    "nav": "About",
+    "section": "about",
+    "eyebrow": "About",
+    "heading": "Hyunwook Shin",
+    "intro": "Software engineer in the Bay Area focused on mobile, AI, and cloud systems.",
+    "title": "About — Hyunwook Shin",
+    "description": "Hyunwook Shin is a software engineer in the Bay Area focused on mobile, AI, and cloud systems."
+  }
+]

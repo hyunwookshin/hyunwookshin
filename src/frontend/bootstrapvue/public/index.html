@@ -4,9 +4,21 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title><%= htmlWebpackPlugin.options.pageTitle %></title>
+    <meta name="description" content="<%= htmlWebpackPlugin.options.pageDescription %>">
+    <link rel="canonical" href="<%= htmlWebpackPlugin.options.canonicalUrl %>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hyunwook Shin">
+    <meta property="og:title" content="<%= htmlWebpackPlugin.options.pageTitle %>">
+    <meta property="og:description" content="<%= htmlWebpackPlugin.options.pageDescription %>">
+    <meta property="og:url" content="<%= htmlWebpackPlugin.options.canonicalUrl %>">
+    <meta property="og:image" content="https://hyunwook.s3.us-east-2.amazonaws.com/images/servertop.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0b1020">
     <link rel="icon" href="<%= BASE_URL %>favicon.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <title>Hyunwook Shin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZW1HSHNWKC"></script>
@@ -21,8 +33,13 @@
   <body>
     <noscript>
       <main>
-      <h1>Hyunwook Shin</h1>
-      <p>Software engineer in the Bay Area focused on mobile, AI, and cloud systems. View projects, articles, and contact info.</p>
+      <h1><%= htmlWebpackPlugin.options.pageHeading %></h1>
+      <p><%= htmlWebpackPlugin.options.pageDescription %></p>
+      <nav>
+        <% htmlWebpackPlugin.options.navPages.forEach(function (p) { %>
+        <a href="<%= p.path %>"><%= p.nav %></a>
+        <% }) %>
+      </nav>
      </main>
     </noscript>
     <div id="app"></div>
