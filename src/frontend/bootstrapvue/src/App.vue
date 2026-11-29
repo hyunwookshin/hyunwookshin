@@ -25,7 +25,6 @@
 
     <section class="hero">
       <div v-if="page" class="container hero__inner">
-        <p class="hero__eyebrow">{{ page.eyebrow }}</p>
         <h1 class="hero__title">{{ page.heading }}</h1>
         <p class="hero__intro">{{ page.intro }}</p>
         <a v-if="page.link" :href="page.link.href" class="hero__link">
@@ -214,14 +213,6 @@ a:hover {
 .hero__inner {
   position: relative;
   z-index: 1;
-}
-.hero__eyebrow {
-  margin: 0 0 12px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-2);
 }
 .hero__title {
   margin: 0 0 16px;
