@@ -64,3 +64,12 @@ def cloud( event, contexts ):
    response = scanResult( "cloud" )
    print( response )
    return wrapResponse( json.dumps( response ), 200 )
+
+def hardware( event, contexts ):
+   '''
+   Implements /hardware
+   Returns list of entities with section name equal to hardware
+   '''
+   response = scanResult( "hardware" )
+   print( response )
+   return wrapResponse( json.dumps( response ), 200 )

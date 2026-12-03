@@ -7,7 +7,10 @@
     "eyebrow": "Writing",
     "heading": "Cloud & AI",
     "intro": "Hello and welcome to my personal blog. Here I share topics related to my profession, industry trends, and hobbies. As a software engineer specializing in cloud technologies, you'll find articles about the cloud here. I update content periodically, so check back often.",
-    "link": { "label": "Read on Medium", "href": "https://medium.com/@shincontact" },
+    "link": {
+      "label": "Read on Medium",
+      "href": "https://medium.com/@shincontact"
+    },
     "title": "Hyunwook Shin — Cloud & AI",
     "description": "Articles by Hyunwook Shin, a Bay Area software engineer, on cloud infrastructure, AI, and developer tooling."
   },
@@ -21,6 +24,18 @@
     "intro": "Serverless applications still need to run on servers in the cloud. Serverless architecture separates infrastructure from application logic, helping us build modular and maintainable software.",
     "title": "Serverless — Hyunwook Shin",
     "description": "Notes on serverless architecture, FaaS, and how hyunwookshin.com is built on AWS Lambda, DynamoDB, S3, and CloudFront."
+  },
+  {
+    "name": "hardware",
+    "path": "/hardware/",
+    "nav": "Hardware",
+    "section": "hardware",
+    "eyebrow": "Projects",
+    "cta": "View project",
+    "heading": "Hardware",
+    "intro": "Hands-on electronics and embedded projects — microcontrollers, sensors, and a bit of soldering.",
+    "title": "Hardware — Hyunwook Shin",
+    "description": "Hardware and embedded projects by Hyunwook Shin, including ESP32-based builds."
   },
   {
     "name": "readings",

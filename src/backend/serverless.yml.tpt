@@ -2,7 +2,7 @@ service: api-endpoints
 
 provider:
   name: aws
-  runtime: python3.7
+  runtime: python3.12
   region: us-east-2
   stage: stage
   logRetentionInDays: 30
@@ -53,5 +53,12 @@ functions:
     events:
       - http:
           path: /cloud
+          method: get
+          cors: true
+  hardware:
+    handler: handler.hardware
+    events:
+      - http:
+          path: /hardware
           method: get
           cors: true

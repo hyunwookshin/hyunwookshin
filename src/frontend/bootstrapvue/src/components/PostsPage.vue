@@ -24,7 +24,7 @@
             <h2 class="card__title">{{ post.title }}</h2>
             <p class="card__text">{{ post.content }}</p>
             <span class="card__cta">
-              {{ isBooks ? 'View book' : 'Read article' }} <span class="card__arrow" aria-hidden="true">&rarr;</span>
+              {{ page.cta || (isBooks ? 'View book' : 'Read article') }} <span class="card__arrow" aria-hidden="true">&rarr;</span>
             </span>
           </div>
         </a>
