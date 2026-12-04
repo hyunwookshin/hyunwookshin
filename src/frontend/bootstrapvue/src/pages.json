@@ -32,20 +32,9 @@
     "section": "cloud",
     "eyebrow": "Writing",
     "heading": "Cloud",
-    "intro": "Cloud infrastructure, Kubernetes, and data center networking — the platforms that modern applications run on.",
+    "intro": "Cloud infrastructure, Kubernetes, serverless architecture, and data center networking — the platforms modern applications run on, including the AWS Lambda, DynamoDB, S3, and CloudFront stack behind this site.",
     "title": "Cloud — Hyunwook Shin",
-    "description": "Articles by Hyunwook Shin on cloud infrastructure, Kubernetes, and data center networking."
-  },
-  {
-    "name": "serverless",
-    "path": "/serverless/",
-    "nav": "Serverless",
-    "section": "serverless",
-    "eyebrow": "Writing",
-    "heading": "Serverless",
-    "intro": "Serverless applications still need to run on servers in the cloud. Serverless architecture separates infrastructure from application logic, helping us build modular and maintainable software.",
-    "title": "Serverless — Hyunwook Shin",
-    "description": "Notes on serverless architecture, FaaS, and how hyunwookshin.com is built on AWS Lambda, DynamoDB, S3, and CloudFront."
+    "description": "Articles by Hyunwook Shin on cloud infrastructure, Kubernetes, serverless architecture, and how hyunwookshin.com is built on AWS."
   },
   {
     "name": "hardware",
@@ -78,8 +67,8 @@
     "section": "about",
     "eyebrow": "About",
     "heading": "Hyunwook Shin",
-    "intro": "Software engineer in the Bay Area focused on mobile, AI, and cloud systems.",
+    "intro": "Software engineer in the Bay Area focused on phones, devices, and data processing.",
     "title": "About — Hyunwook Shin",
-    "description": "Hyunwook Shin is a software engineer in the Bay Area focused on mobile, AI, and cloud systems."
+    "description": "Hyunwook Shin is a software engineer in the Bay Area focused on phones, devices, and data processing."
   }
 ]

@@ -15,6 +15,7 @@ const routes = pages.map(page => ({
   props: { page },
   meta: { page }
 }))
+routes.push({ path: '/serverless', redirect: '/cloud/' })
 routes.push({ path: '*', redirect: '/' })
 
 const router = new VueRouter({
