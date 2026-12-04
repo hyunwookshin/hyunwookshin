@@ -38,15 +38,6 @@ def about( event, context ):
    print( response )
    return wrapResponse( json.dumps( response ), 200 )
 
-def serverless( event, context ):
-   '''
-   Implements /serverless
-   Returns list of entities with section name equal to about
-   '''
-   response = scanResult( "serverless" )
-   print( response )
-   return wrapResponse( json.dumps( response ), 200 )
-
 def readings( event, contexts ):
    '''
    Imeplements /readings

@@ -6,7 +6,7 @@
     </div>
 
     <div v-else-if="posts && !posts.length" class="state">
-      <p>Nothing here yet — check back soon.</p>
+      <p>Nothing here yet. Check back soon.</p>
     </div>
 
     <div v-else :class="['grid', isBooks ? 'grid--books' : 'grid--posts']">

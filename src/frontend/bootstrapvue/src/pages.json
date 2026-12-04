@@ -5,13 +5,13 @@
     "nav": "Blog",
     "section": "blog",
     "eyebrow": "Writing",
-    "heading": "Blog",
+    "heading": "James's Blog",
     "intro": "Hello and welcome to my personal blog. Here I share thoughts on software engineering, my career in tech, and the side projects I build for fun. I update content periodically, so check back often.",
     "link": {
       "label": "Read on Medium",
       "href": "https://medium.com/@shincontact"
     },
-    "title": "Hyunwook Shin — Blog",
+    "title": "Blog | Hyunwook Shin",
     "description": "Blog by Hyunwook Shin, a Bay Area software engineer, on software engineering, career lessons, and side projects."
   },
   {
@@ -21,8 +21,8 @@
     "section": "ai",
     "eyebrow": "Writing",
     "heading": "AI",
-    "intro": "Notes on how AI and large language models are changing software development — the tools, the workflows, and what makes an AI integration actually useful.",
-    "title": "AI — Hyunwook Shin",
+    "intro": "Notes on how AI and large language models are changing software development: the tools, the workflows, and what makes an AI integration actually useful.",
+    "title": "AI | Hyunwook Shin",
     "description": "Articles by Hyunwook Shin on AI in software development, LLM-powered developer tools, and AI chatbot integrations."
   },
   {
@@ -32,8 +32,8 @@
     "section": "cloud",
     "eyebrow": "Writing",
     "heading": "Cloud",
-    "intro": "Cloud infrastructure, Kubernetes, serverless architecture, and data center networking — the platforms modern applications run on, including the AWS Lambda, DynamoDB, S3, and CloudFront stack behind this site.",
-    "title": "Cloud — Hyunwook Shin",
+    "intro": "Cloud infrastructure, Kubernetes, serverless architecture, and data center networking: the platforms modern applications run on, including the AWS Lambda, DynamoDB, S3, and CloudFront stack behind this site.",
+    "title": "Cloud | Hyunwook Shin",
     "description": "Articles by Hyunwook Shin on cloud infrastructure, Kubernetes, serverless architecture, and how hyunwookshin.com is built on AWS."
   },
   {
@@ -44,8 +44,8 @@
     "eyebrow": "Projects",
     "cta": "View project",
     "heading": "Hardware",
-    "intro": "Hands-on electronics and embedded projects — microcontrollers, sensors, and a bit of soldering.",
-    "title": "Hardware — Hyunwook Shin",
+    "intro": "Hands-on electronics and embedded projects: microcontrollers, sensors, and a bit of soldering.",
+    "title": "Hardware | Hyunwook Shin",
     "description": "Hardware and embedded projects by Hyunwook Shin, including ESP32-based builds."
   },
   {
@@ -56,8 +56,8 @@
     "layout": "books",
     "eyebrow": "Bookshelf",
     "heading": "Reading List",
-    "intro": "Recent reading favorites — books on Kubernetes, serverless, Linux internals, and large language models.",
-    "title": "Reading List — Hyunwook Shin",
+    "intro": "Recent reading favorites: books on Kubernetes, serverless, Linux internals, and large language models.",
+    "title": "Reading List | Hyunwook Shin",
     "description": "Hyunwook Shin's recommended books on Kubernetes, serverless, the Linux kernel, and building large language models."
   },
   {
@@ -68,7 +68,7 @@
     "eyebrow": "About",
     "heading": "Hyunwook Shin",
     "intro": "Software engineer in the Bay Area focused on phones, devices, and data processing.",
-    "title": "About — Hyunwook Shin",
+    "title": "About | Hyunwook Shin",
     "description": "Hyunwook Shin is a software engineer in the Bay Area focused on phones, devices, and data processing."
   }
 ]
