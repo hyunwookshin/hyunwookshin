@@ -1,18 +1,40 @@
 [
   {
-    "name": "cloud",
+    "name": "blog",
     "path": "/",
-    "nav": "Cloud & AI",
-    "section": "cloud",
+    "nav": "Blog",
+    "section": "blog",
     "eyebrow": "Writing",
-    "heading": "Cloud & AI",
-    "intro": "Hello and welcome to my personal blog. Here I share topics related to my profession, industry trends, and hobbies. As a software engineer specializing in cloud technologies, you'll find articles about the cloud here. I update content periodically, so check back often.",
+    "heading": "Blog",
+    "intro": "Hello and welcome to my personal blog. Here I share thoughts on software engineering, my career in tech, and the side projects I build for fun. I update content periodically, so check back often.",
     "link": {
       "label": "Read on Medium",
       "href": "https://medium.com/@shincontact"
     },
-    "title": "Hyunwook Shin — Cloud & AI",
-    "description": "Articles by Hyunwook Shin, a Bay Area software engineer, on cloud infrastructure, AI, and developer tooling."
+    "title": "Hyunwook Shin — Blog",
+    "description": "Blog by Hyunwook Shin, a Bay Area software engineer, on software engineering, career lessons, and side projects."
+  },
+  {
+    "name": "ai",
+    "path": "/ai/",
+    "nav": "AI",
+    "section": "ai",
+    "eyebrow": "Writing",
+    "heading": "AI",
+    "intro": "Notes on how AI and large language models are changing software development — the tools, the workflows, and what makes an AI integration actually useful.",
+    "title": "AI — Hyunwook Shin",
+    "description": "Articles by Hyunwook Shin on AI in software development, LLM-powered developer tools, and AI chatbot integrations."
+  },
+  {
+    "name": "cloud",
+    "path": "/cloud/",
+    "nav": "Cloud",
+    "section": "cloud",
+    "eyebrow": "Writing",
+    "heading": "Cloud",
+    "intro": "Cloud infrastructure, Kubernetes, and data center networking — the platforms that modern applications run on.",
+    "title": "Cloud — Hyunwook Shin",
+    "description": "Articles by Hyunwook Shin on cloud infrastructure, Kubernetes, and data center networking."
   },
   {
     "name": "serverless",

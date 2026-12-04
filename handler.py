@@ -73,3 +73,21 @@ def hardware( event, contexts ):
    response = scanResult( "hardware" )
    print( response )
    return wrapResponse( json.dumps( response ), 200 )
+
+def ai( event, contexts ):
+   '''
+   Implements /ai
+   Returns list of entities with section name equal to ai
+   '''
+   response = scanResult( "ai" )
+   print( response )
+   return wrapResponse( json.dumps( response ), 200 )
+
+def blog( event, contexts ):
+   '''
+   Implements /blog
+   Returns list of entities with section name equal to blog
+   '''
+   response = scanResult( "blog" )
+   print( response )
+   return wrapResponse( json.dumps( response ), 200 )

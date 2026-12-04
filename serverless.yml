@@ -62,3 +62,17 @@ functions:
           path: /hardware
           method: get
           cors: true
+  ai:
+    handler: handler.ai
+    events:
+      - http:
+          path: /ai
+          method: get
+          cors: true
+  blog:
+    handler: handler.blog
+    events:
+      - http:
+          path: /blog
+          method: get
+          cors: true
