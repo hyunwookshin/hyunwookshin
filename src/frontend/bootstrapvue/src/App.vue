@@ -24,6 +24,10 @@
     </header>
 
     <section class="hero">
+      <div
+        class="hero__backdrop"
+        :class="{ 'is-loaded': backdropLoaded }"
+        :style="{ backgroundImage: 'url(' + backdrop.src + ')' }"></div>
       <div v-if="page" class="container hero__inner">
         <h1 class="hero__title">{{ page.heading }}</h1>
         <p class="hero__intro">{{ page.intro }}</p>
@@ -31,6 +35,10 @@
           {{ page.link.label }} <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
+      <a
+        :href="'https://beautifulhash.com/#' + backdrop.hash"
+        class="hero__credit"
+        title="See this landscape on BeautifulHash">Landscape by BeautifulHash</a>
     </section>
 
     <main class="container main">
@@ -51,14 +59,41 @@
 
 <script>
 import pages from './pages.json'
+import backdrops from './backdrops.json'
+
+// Northern-hemisphere seasons by month (0 = January).
+const SEASON_BY_MONTH = [
+  'winter', 'winter', 'spring', 'spring', 'spring', 'summer',
+  'summer', 'summer', 'fall', 'fall', 'fall', 'winter'
+]
+
+// A random BeautifulHash landscape from the current season, rendered ahead of
+// time by scripts/backdrops.sh.
+function pickBackdrop() {
+  const season = SEASON_BY_MONTH[new Date().getMonth()]
+  const hashes = backdrops[season]
+  const i = Math.floor(Math.random() * hashes.length)
+  return {
+    src: process.env.BASE_URL + 'backdrops/' + season + '/' + String(i).padStart(2, '0') + '.webp',
+    hash: hashes[i]
+  }
+}
 
 export default {
   name: 'app',
   data() {
     return {
       pages,
-      year: new Date().getFullYear()
+      year: new Date().getFullYear(),
+      backdrop: pickBackdrop(),
+      backdropLoaded: false
     }
+  },
+  mounted() {
+    // Fade the landscape in once it has loaded rather than painting it in strips.
+    const img = new Image()
+    img.onload = () => { this.backdropLoaded = true }
+    img.src = this.backdrop.src
   },
   computed: {
     page() {
@@ -191,9 +226,8 @@ a:hover {
   margin-top: -64px;
   padding: 136px 0 104px;
 }
-.hero::before,
+.hero__backdrop,
 .hero::after {
-  content: '';
   position: absolute;
   top: 0;
   right: 0;
@@ -201,18 +235,38 @@ a:hover {
   left: 0;
   pointer-events: none;
 }
-.hero::before {
-  background: url('https://hyunwook.s3.us-east-2.amazonaws.com/images/servertop.png') center / cover no-repeat;
-  opacity: 0.16;
+.hero__backdrop {
+  background-position: center 78%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.8s ease;
 }
+.hero__backdrop.is-loaded {
+  opacity: 1;
+}
+/* Darkens the landscape behind the text so the heading stays readable. */
 .hero::after {
+  content: '';
   background:
-    radial-gradient(640px 320px at 12% 0%, rgba(109, 93, 252, 0.5), transparent 70%),
-    radial-gradient(520px 300px at 92% 100%, rgba(34, 211, 238, 0.22), transparent 70%);
+    linear-gradient(90deg, rgba(11, 16, 32, 0.78) 0%, rgba(11, 16, 32, 0.52) 55%, rgba(11, 16, 32, 0.22) 100%),
+    linear-gradient(180deg, rgba(11, 16, 32, 0.35) 0%, transparent 40%);
 }
 .hero__inner {
   position: relative;
   z-index: 1;
+}
+.hero__credit {
+  position: absolute;
+  right: 24px;
+  bottom: 60px;
+  z-index: 1;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.6) !important;
+  transition: color 0.15s;
+}
+.hero__credit:hover {
+  color: #fff !important;
 }
 .hero__title {
   margin: 0 0 16px;
@@ -244,7 +298,7 @@ a:hover {
 }
 .hero__link:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(109, 93, 252, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
 /* ── Main ───────────────────────────────────────────── */
