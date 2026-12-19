@@ -38,7 +38,10 @@
       <a
         :href="'https://beautifulhash.com/#' + backdrop.hash"
         class="hero__credit"
-        title="See this landscape on BeautifulHash">Landscape by BeautifulHash</a>
+        aria-label="See this landscape on BeautifulHash"
+        title="See this landscape on BeautifulHash">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </a>
     </section>
 
     <main class="container main">
@@ -256,17 +259,33 @@ a:hover {
   position: relative;
   z-index: 1;
 }
+/* A frosted-glass button linking to this landscape on beautifulhash.com. */
 .hero__credit {
   position: absolute;
   right: 24px;
-  bottom: 60px;
+  bottom: 64px;
   z-index: 1;
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.6) !important;
-  transition: color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 18px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+  transition: color 0.15s, background 0.15s, transform 0.15s;
 }
 .hero__credit:hover {
   color: #fff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.1));
+  transform: translateY(-1px);
 }
 .hero__title {
   margin: 0 0 16px;
