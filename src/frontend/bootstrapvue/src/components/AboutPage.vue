@@ -93,8 +93,6 @@ export default {
   height: 128px;
   object-fit: cover;
   border-radius: 50%;
-  padding: 4px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
 }
 .profile__name {
   margin: 18px 0 4px;

@@ -131,34 +131,29 @@ export default {
   --surface: #ffffff;
   --accent: #6d5dfc;
   --accent-soft: #eeecff;
-  --accent-2: #22d3ee;
   --radius: 16px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-lg: 0 12px 32px -8px rgba(15, 23, 42, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* Accents follow the season of the hero landscape. Each --accent keeps at
-   least 4.5:1 contrast on white and on its --accent-soft. */
+/* Accents follow the season of the hero landscape, muted with 40% gray. Each
+   --accent keeps at least 4.5:1 contrast on white and on its --accent-soft. */
 .season-winter {
-  --accent: #3a6ea5;
-  --accent-soft: #e7eff8;
-  --accent-2: #a9c8e8;
+  --accent: #496b90;
+  --accent-soft: #eaeff5;
 }
 .season-spring {
-  --accent: #437a28;
-  --accent-soft: #ecf5e4;
-  --accent-2: #c9d94a;
+  --accent: #4e7245;
+  --accent-soft: #edf3ea;
 }
 .season-summer {
-  --accent: #1f7a5c;
-  --accent-soft: #e2f3ec;
-  --accent-2: #6cc39a;
+  --accent: #397264;
+  --accent-soft: #e7f2ef;
 }
 .season-fall {
-  --accent: #b5500f;
-  --accent-soft: #fcebdd;
-  --accent-2: #f0b232;
+  --accent: #935936;
+  --accent-soft: #f6ede6;
 }
 
 * {
