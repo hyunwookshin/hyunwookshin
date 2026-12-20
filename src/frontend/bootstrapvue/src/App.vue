@@ -1,5 +1,5 @@
 <template>
-  <div id="app" class="site">
+  <div id="app" class="site" :class="'season-' + backdrop.season">
 
     <header class="nav">
       <div class="container nav__inner">
@@ -70,15 +70,29 @@ const SEASON_BY_MONTH = [
   'summer', 'summer', 'fall', 'fall', 'fall', 'winter'
 ]
 
+// Today, or the date in ?date=YYYY-MM-DD for previewing another season.
+function currentDate() {
+  const param = new URLSearchParams(window.location.search).get('date')
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(param || '')
+  if (m) {
+    const d = new Date(+m[1], m[2] - 1, +m[3])
+    if (d.getMonth() === m[2] - 1 && d.getDate() === +m[3]) {
+      return d
+    }
+  }
+  return new Date()
+}
+
 // A random BeautifulHash landscape from the current season, rendered ahead of
 // time by scripts/backdrops.sh.
 function pickBackdrop() {
-  const season = SEASON_BY_MONTH[new Date().getMonth()]
+  const season = SEASON_BY_MONTH[currentDate().getMonth()]
   const hashes = backdrops[season]
   const i = Math.floor(Math.random() * hashes.length)
   return {
     src: process.env.BASE_URL + 'backdrops/' + season + '/' + String(i).padStart(2, '0') + '.webp',
-    hash: hashes[i]
+    hash: hashes[i],
+    season
   }
 }
 
@@ -122,6 +136,29 @@ export default {
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-lg: 0 12px 32px -8px rgba(15, 23, 42, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Accents follow the season of the hero landscape. Each --accent keeps at
+   least 4.5:1 contrast on white and on its --accent-soft. */
+.season-winter {
+  --accent: #3a6ea5;
+  --accent-soft: #e7eff8;
+  --accent-2: #a9c8e8;
+}
+.season-spring {
+  --accent: #437a28;
+  --accent-soft: #ecf5e4;
+  --accent-2: #c9d94a;
+}
+.season-summer {
+  --accent: #1f7a5c;
+  --accent-soft: #e2f3ec;
+  --accent-2: #6cc39a;
+}
+.season-fall {
+  --accent: #b5500f;
+  --accent-soft: #fcebdd;
+  --accent-2: #f0b232;
 }
 
 * {
@@ -378,20 +415,40 @@ a:hover {
     padding-left: 0;
     border-left: none;
   }
+  /* An even grid of section links instead of a scrolling row, so none are
+     hidden off-screen. */
   .nav__links {
     order: 3;
-    width: calc(100% + 32px);
-    margin: 8px -16px 0;
-    padding: 0 12px 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    margin: 8px 0 0;
+    padding-bottom: 10px;
+    gap: 2px;
   }
-  .nav__links::-webkit-scrollbar {
-    display: none;
+  .nav__link {
+    padding: 6px 4px;
+    font-size: 0.85rem;
+    text-align: center;
   }
   .hero {
     margin-top: 0;
-    padding: 40px 0 80px;
+    padding: 36px 0 108px;
+  }
+  /* Sits in the gap between the hero text and the cards. */
+  .hero__credit {
+    right: 16px;
+    bottom: 60px;
+    width: 34px;
+    height: 34px;
+  }
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer__links {
+    justify-content: center;
+    gap: 8px 18px;
   }
   .hero__title {
     font-size: 2.1rem;
