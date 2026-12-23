@@ -33,7 +33,7 @@
           <h1 class="hero__title">{{ page.heading }}</h1>
           <p class="hero__intro">{{ page.intro }}</p>
         </template>
-        <div class="hero__actions">
+        <div class="hero__actions" :class="{ 'hero__actions--solo': !(page && page.link) }">
           <a v-if="page && page.link" :href="page.link.href" class="hero__link">
             {{ page.link.label }} <span aria-hidden="true">&rarr;</span>
           </a>
@@ -296,14 +296,26 @@ a:hover {
   z-index: 1;
 }
 /* A subtle translucent button linking to this landscape on beautifulhash.com. */
-.hero__credit {
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.hero__actions:first-child,
+.hero__actions--solo {
+  margin-top: 0;
+}
+.hero__actions--solo .hero__credit {
   position: absolute;
   right: 24px;
   bottom: 0;
-  z-index: 1;
+}
+.hero__credit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 36px;
   height: 36px;
   border-radius: 999px;
@@ -336,7 +348,6 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 24px;
   padding: 9px 18px;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -428,23 +439,13 @@ a:hover {
     margin-top: 0;
     padding: 36px 0 76px;
   }
-  .hero__actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+  .hero__actions,
+  .hero__actions--solo {
     margin-top: 20px;
   }
-  .hero__actions:first-child {
-    margin-top: 0;
-  }
-  .hero__link {
-    margin-top: 0;
-  }
-  .hero__credit {
+  .hero__actions--solo .hero__credit {
     position: static;
     margin-left: auto;
-    flex-shrink: 0;
   }
   .footer__inner {
     flex-direction: column;
