@@ -28,20 +28,24 @@
         class="hero__backdrop"
         :class="{ 'is-loaded': backdropLoaded }"
         :style="{ backgroundImage: 'url(' + backdrop.src + ')' }"></div>
-      <div v-if="page" class="container hero__inner">
-        <h1 class="hero__title">{{ page.heading }}</h1>
-        <p class="hero__intro">{{ page.intro }}</p>
-        <a v-if="page.link" :href="page.link.href" class="hero__link">
-          {{ page.link.label }} <span aria-hidden="true">&rarr;</span>
-        </a>
+      <div class="container hero__inner">
+        <template v-if="page">
+          <h1 class="hero__title">{{ page.heading }}</h1>
+          <p class="hero__intro">{{ page.intro }}</p>
+        </template>
+        <div class="hero__actions">
+          <a v-if="page && page.link" :href="page.link.href" class="hero__link">
+            {{ page.link.label }} <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            :href="'https://beautifulhash.com/#' + backdrop.hash"
+            class="hero__credit"
+            aria-label="See this landscape on BeautifulHash"
+            title="See this landscape on BeautifulHash">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </a>
+        </div>
       </div>
-      <a
-        :href="'https://beautifulhash.com/#' + backdrop.hash"
-        class="hero__credit"
-        aria-label="See this landscape on BeautifulHash"
-        title="See this landscape on BeautifulHash">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      </a>
     </section>
 
     <main class="container main">
@@ -291,33 +295,27 @@ a:hover {
   position: relative;
   z-index: 1;
 }
-/* A frosted-glass button linking to this landscape on beautifulhash.com. */
+/* A subtle translucent button linking to this landscape on beautifulhash.com. */
 .hero__credit {
   position: absolute;
   right: 24px;
-  bottom: 64px;
+  bottom: 0;
   z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.85) !important;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 6px 18px rgba(0, 0, 0, 0.18);
-  -webkit-backdrop-filter: blur(12px) saturate(170%);
-  backdrop-filter: blur(12px) saturate(170%);
-  transition: color 0.15s, background 0.15s, transform 0.15s;
+  color: rgba(255, 255, 255, 0.68) !important;
+  background-color: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: color 0.15s, background-color 0.15s;
 }
 .hero__credit:hover {
   color: #fff !important;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.1));
-  transform: translateY(-1px);
+  background-color: rgba(255, 255, 255, 0.16);
 }
 .hero__title {
   margin: 0 0 16px;
@@ -428,14 +426,25 @@ a:hover {
   }
   .hero {
     margin-top: 0;
-    padding: 36px 0 108px;
+    padding: 36px 0 76px;
   }
-  /* Sits in the gap between the hero text and the cards. */
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .hero__actions:first-child {
+    margin-top: 0;
+  }
+  .hero__link {
+    margin-top: 0;
+  }
   .hero__credit {
-    right: 16px;
-    bottom: 60px;
-    width: 34px;
-    height: 34px;
+    position: static;
+    margin-left: auto;
+    flex-shrink: 0;
   }
   .footer__inner {
     flex-direction: column;
