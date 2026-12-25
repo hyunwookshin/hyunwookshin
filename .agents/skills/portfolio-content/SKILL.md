@@ -44,3 +44,8 @@ python3 $S apply   edit --title "My Post" --section blog --content "Revised" --d
 ```
 
 Workflow: run `preview`, show the output to the user, and run `apply` with the same arguments and the digest only after explicit approval. A digest mismatch means the request or live data changed; preview again and re-approve. Offline tests: `python3 -I scripts/test_portfolio_content.py`.
+
+## Environment notes
+
+- `portfolio_content.py` requires `botocore >= 1.15.0` for `total_max_attempts` and `mode: "standard"`. Note that `src/db/venv` uses `botocore 1.12.191` (fails with `InvalidRetryConfigurationError`, exit 3) and system `python3` may not have `boto3`. If no compatible Python env is available, use `aws` CLI v2 with the same workflow—set `AWS_MAX_ATTEMPTS=1` and `AWS_RETRY_MODE=standard` to disable retries and pass JSON via `subprocess` rather than shell interpolation.
+- For YouTube card thumbnails, verify the image URL before adding: `maxresdefault.jpg` may 404, in which case `sddefault.jpg` (640×480) is usually the highest-fidelity fallback before `hqdefault.jpg`.
