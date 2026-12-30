@@ -38,11 +38,12 @@
 - Diagnosed Hadoop data corruption and recovered data for Arista clients
 - Improved rendering speed of CloudVision Portal landing page by 5x
 
-### Digital Signal Processing Software Developer | BlackBerry Ltd
-*September – December 2013*
+### Software Engineering Intern | Arista Networks Inc.
+*August – December 2014*
 
-- Conducted automated testing related to BBM messenger application
-- Analyzed performance of mobile applications on Android devices
+- Enhanced design of an existing Arista network CLI command
+- Designed streaming support for large JSON-RPC in Arista eAPI payload
+- Designed infrastructure that allows communication between applications and network switches
 
 ---
 
