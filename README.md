@@ -2,7 +2,7 @@
 
 **Senior Software Engineer** — Distributed Systems, High-Throughput Data Infrastructure & AI
 
-[LinkedIn](https://ca.linkedin.com/in/hwshin) · [GitHub](https://github.com/hyunwookshin) · [Website](http://www.hyunwookshin.com)
+[LinkedIn](https://ca.linkedin.com/in/hwshin) · [Medium](https://medium.com/@shincontact) · [Website](http://www.hyunwookshin.com)
 
 ---
 
