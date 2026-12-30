@@ -1,71 +1,66 @@
-# Personal Website
+# Hyunwook Shin
 
-This is the Git repository for http://www.hyunwookshin.com
+**Senior Software Engineer** — Distributed Systems, High-Throughput Data Infrastructure & AI
 
-## Deployment
+[LinkedIn](https://ca.linkedin.com/in/hwshin) · [GitHub](https://github.com/hyunwookshin) · [Website](http://www.hyunwookshin.com)
 
-### Architecture Diagram
+---
 
-![Diagram](images/architecture.png)
+## Skills Summary
 
-### AWS CodeDeploy
+- **Key Competency:** Senior Software Engineer specializing in high-throughput data infrastructure for machine learning, with over a decade of experience in distributed systems, scalable data pipelines, performance optimization, and production software engineering.
+- **Other Skills:** Monetization (Billing, Auction, Refunds), Linux experience, Mobile development, Virtualization and cloud services (AWS, Azure, GCP). Experience in building AI-driven systems including agent evaluation, model fine-tuning, and multimodal context engineering.
 
-[AWS CodePipeline](https://aws.amazon.com/getting-started/tutorials/continuous-deployment-pipeline/) is used to deploy the website directly from this GitHub repository.
+---
 
-### Frontend
+## Professional Experience
 
-The frontend is written in [Vue.js](https://vuejs.org/) and [Bootstrap-Vue](https://bootstrap-vue.js.org).
-To run the web server in a demo environment run:
+### Senior Software Engineer | Google LLC
+*May 2024 – Present*
 
-```
-make install #one time
-make build   #one time
-make run
-```
+- Currently building and scaling high-throughput data pipelines ingesting partner-provided content at scale
+- Built an embedding pipeline that vectorized 1K+ Pixel failure fingerprints for faster failure analysis
+- Designed and implemented LLM solution for parsing failure reports during the manufacturing process
+- Designed and built a data ingestion pipeline using Google Flume unifying 30+ edge hardware data sources from factories into Cloud Spanner, with agentic layer relying on the output
 
-The webpage is then accessible via `http://localhost/8080`
+### Software Engineer | Google LLC
+*March 2021 – April 2024*
 
-The frontend is served directly from Amazon **S3 bucket** fronted by [AWS Cloudfront](https://aws.amazon.com/cloudfront) CDN.
+- Improved the reliability of the Google Photos in-app purchases resulting in increased signup rate by 1% globally
+- Responsible for rolling out first AI plans in Google Android in-app purchase flows
 
-### Backend (REST)
+### Software Engineer | Arista Networks Inc.
+*November 2015 – March 2021*
 
-The REST endpoints, implemented in Python, will be deployed using FaaS (function as a service) model
-as [lambda functions](https://aws.amazon.com/lambda/)
+- Designed and developed fault-tolerant application on top of distributed systems
+- Go-to engineer for troubleshooting Hadoop/HBase issues including fail-overs
+- Implemented VM Cloning and NFS for development environment
+- Diagnosed Hadoop data corruption and recovered data for Arista clients
+- Improved rendering speed of CloudVision Portal landing page by 5x
 
-To deploy the backend functions run
+### Digital Signal Processing Software Developer | BlackBerry Ltd
+*September – December 2013*
 
-```
-make config
-make backend
-```
+- Conducted automated testing related to BBM messenger application
+- Analyzed performance of mobile applications on Android devices
 
-### Backend (Stream)
+---
 
-TDOD: Amazon Kinesis and kubernetes is used to read and parse incoming tweets.
+## Education
 
-### Database
+- **Master of Science – Software Engineering**, San Jose State University *(May 2020)*
+- **Bachelor of Computer Science – Honours Computer Science (With Distinction)**, University of Waterloo *(October 2015)*
 
-AWS DynamoDB is used to store all post data defined as:
+---
 
-```
-{
-   "title" : <string>,
-   "section" : <string>,
-   "content" : <string>,
-   "img_url" : <string>,
-   "external_url" : <string>,
-   "posted_by" : <string>,
-   "posted_date" : <string>
-}
-```
+## Side Projects
 
-The format for **posted_date** is "YYYY-MM-DD".
+### [ShapeVote](https://github.com/hyunwookshin/ShapeVote) — Compression-aware variable renaming for Go
+*December 2026*
 
-**title** and **section** are partition and sort keys. The optional
-fields are **img_url** and **external_url**. Rest are required.
-Python boto3 will be used to access the Dynamo DB.
+- Designed and open-sourced a tool that uses structural pattern matching and Hungarian assignment to choose variable names, cutting Brotli-compressed size of minified code by 9% on average across 30 open-source Go packages (3% beyond standard short naming).
 
-### Authentication
+---
 
+<sub>Website setup and deployment documentation: [DEPLOYMENT.md](DEPLOYMENT.md)</sub>
 
-TODO: The authentication and authorization is managed by AWS Cognito.
