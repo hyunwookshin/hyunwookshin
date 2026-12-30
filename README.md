@@ -9,6 +9,7 @@
 ## Skills Summary
 
 - **Key Competency:** Senior Software Engineer specializing in high-throughput data infrastructure for machine learning, with over a decade of experience in distributed systems, scalable data pipelines, performance optimization, and production software engineering.
+- **Languages & Data:** Python, Java, Kotlin, Go, C/C++, SQL, BigQuery, Cloud Spanner
 - **Other Skills:** Monetization (Billing, Auction, Refunds), Linux experience, Mobile development, Virtualization and cloud services (AWS, Azure, GCP). Experience in building AI-driven systems including agent evaluation, model fine-tuning, and multimodal context engineering.
 
 ---
@@ -22,6 +23,8 @@
 - Built an embedding pipeline that vectorized 1K+ Pixel failure fingerprints for faster failure analysis
 - Designed and implemented LLM solution for parsing failure reports during the manufacturing process
 - Designed and built a data ingestion pipeline using Google Flume unifying 30+ edge hardware data sources from factories into Cloud Spanner, with agentic layer relying on the output
+- Reduced the latency of the Google One storefront page up to 30% by improving Android WebView initialization
+- Led the cross-team efforts to improve the mobile Google One purchase experience
 
 ### Software Engineer | Google LLC
 *March 2021 – April 2024*
